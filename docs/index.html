@@ -246,8 +246,8 @@ html.og .eyebrow{font-size:15px}
 
     <section class="dates reveal" id="dates" hidden>
       <div class="card">
-        <h3 class="script">Our first 20 dates</h3>
-        <p class="sub">20 dates in 30 days. From the list I made you in July.</p>
+        <h3 class="script">Our first 21 dates</h3>
+        <p class="sub">21 dates in 30 days. The list I made you in July.</p>
         <ol></ol>
       </div>
     </section>
@@ -417,7 +417,7 @@ tick();setInterval(tick,1000);
 
 /* ---------- decrypt ---------- */
 var keyStr=(location.hash||"").replace(/^#/,"")||params.get("k")||"";
-var BUILD="30c55c4a";
+var BUILD="392cf6cd";
 var key=null,urls={},photos=[];
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function dec(name){
