@@ -404,10 +404,11 @@ tick();setInterval(tick,1000);
 
 /* ---------- decrypt ---------- */
 var keyStr=(location.hash||"").replace(/^#/,"")||params.get("k")||"";
+var BUILD="017f4b46";
 var key=null,urls={},photos=[];
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function dec(name){
-  return fetch("d/"+name).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(buf){
+  return fetch("d/"+name+"?v="+BUILD).then(function(r){if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(function(buf){
     var b=new Uint8Array(buf);return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12));
   });
 }

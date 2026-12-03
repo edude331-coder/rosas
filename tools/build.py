@@ -43,5 +43,9 @@ if man.get("note"):
     enc(webp(im, 960, 76), f"{n:02d}t"); enc(webp(im, 1800, 82), f"{n:02d}l")
     content["note"] = {"n": n, "cap": cap, "r": round(im.height / im.width, 4), "c": "#%02x%02x%02x" % avg}
 enc(json.dumps(content, ensure_ascii=False).encode(), "c")
+import re
+html = open(f"{out}/index.html").read()
+html = re.sub(r'var BUILD="[^"]*";', 'var BUILD="%s";' % secrets.token_hex(4), html)
+open(f"{out}/index.html", "w").write(html)
 print(f"{n} photos, thumbs total {total/1e6:.2f} MB")
 print("KEY", k)
