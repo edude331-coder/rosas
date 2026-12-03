@@ -188,6 +188,14 @@ html.og .eyebrow{font-size:15px}
 .sticky li{font-family:var(--hand);font-size:17px;line-height:1.35;padding:7px 0 7px 26px;position:relative;opacity:0;transform:translate3d(0,8px,0);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--i) * 90ms)}
 .sticky li:before{content:"♡";position:absolute;left:2px;top:7px;color:var(--rose)}
 .likes.on li{opacity:1;transform:none}
+.sticky .lt{text-align:center;margin:8px 0 2px;font-size:10px}
+.sticky .tl{list-style:none;margin:22px 0 0 8px;padding-left:18px;border-left:1.5px solid rgba(226,87,127,.35)}
+.sticky .tl li{padding:0 0 20px 0}
+.sticky .tl li:last-child{padding-bottom:4px}
+.sticky .tl li:before{content:"";position:absolute;left:-24.5px;top:2px;width:10px;height:10px;border-radius:50%;background:#e2577f;box-shadow:0 0 0 3px #ffe0ea}
+.sticky .tl .eyebrow{font-size:10px;letter-spacing:.24em}
+.sticky .tl p{font-family:var(--hand);font-size:17px;line-height:1.35;color:#5b1a33;margin-top:4px}
+.sticky .tl li.now p{font-family:var(--script);font-size:36px;color:var(--deep);line-height:1.1}
 /* dictionary */
 .dict{margin-top:64px;text-align:center}
 .dict h3{font-size:46px}
@@ -409,7 +417,7 @@ tick();setInterval(tick,1000);
 
 /* ---------- decrypt ---------- */
 var keyStr=(location.hash||"").replace(/^#/,"")||params.get("k")||"";
-var BUILD="c3d1db29";
+var BUILD="1814b172";
 var key=null,urls={},photos=[];
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function dec(name){
@@ -460,7 +468,7 @@ function render(c){
     if(nt.reply)ns.appendChild(el("p","script reply reveal",esc(nt.reply)));
     host.appendChild(ns);
   }
-  if(c.likes){host.appendChild(el("section","likes reveal",'<div class="sticky"><h3 class="script">'+esc(c.likes.title)+'</h3><p class="sub">'+esc(c.likes.sub)+"</p><ul>"+c.likes.items.map(function(t,i){return '<li style="--i:'+i+'">'+esc(t)+"</li>"}).join("")+"</ul></div>"))}
+  if(c.why){var w=c.why;host.appendChild(el("section","likes reveal",'<div class="sticky"><h3 class="script">'+esc(w.title)+'</h3><p class="sub">'+esc(w.sub)+'</p><p class="eyebrow lt">'+esc(w.littleTitle)+"</p><ul>"+w.little.map(function(t,i){return '<li style="--i:'+i+'">'+esc(t)+"</li>"}).join("")+'</ul><ol class="tl">'+w.timeline.map(function(x,i){return '<li style="--i:'+(i+w.little.length)+'"'+(i===w.timeline.length-1?' class="now"':"")+'><span class="eyebrow">'+esc(x[0])+"</span><p>"+esc(x[1])+"</p></li>"}).join("")+"</ol></div>"))}
   if(c.dict){host.appendChild(el("section","dict reveal",'<h3 class="script">'+esc(c.dict.title)+'</h3><div class="dgrid">'+c.dict.items.map(function(d,i){return '<div style="--r:'+[-2,1.6,1.2,-1.8][i%4]+'deg"><b>'+esc(d[0])+"</b><span>"+esc(d[1])+"</span></div>"}).join("")+"</div>"+(c.dict.sub?'<p class="sub dsub">'+esc(c.dict.sub)+"</p>":"")))}
   if(c.us){host.appendChild(el("section","us reveal",'<div class="uscard"><b>'+esc(c.us.emoji)+'</b><h3 class="script">'+esc(c.us.word)+"</h3></div>"))}
   if(c.eggs){var bqs=$("#bouquet");[[150,212,32,"🐊"],[-212,-150,24,"👽"]].forEach(function(g){
