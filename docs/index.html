@@ -189,7 +189,8 @@ html.og .eyebrow{font-size:15px}
 .sticky li:before{content:"♡";position:absolute;left:2px;top:7px;color:var(--rose)}
 .likes.on li{opacity:1;transform:none}
 .sticky li.last{font-family:var(--script);font-size:34px;color:var(--deep);line-height:1.1;padding-top:12px}
-.sticky li.last:before{top:20px}
+.sticky li.last{text-align:center;padding-left:0;padding-top:16px}
+.sticky li.last:before{content:none}
 .sticky .lt{text-align:center;margin:8px 0 2px;font-size:10px}
 .sticky .tl{list-style:none;margin:22px 0 0 8px;padding-left:18px;border-left:1.5px solid rgba(226,87,127,.35)}
 .sticky .tl li{padding:0 0 20px 0}
@@ -419,7 +420,7 @@ tick();setInterval(tick,1000);
 
 /* ---------- decrypt ---------- */
 var keyStr=(location.hash||"").replace(/^#/,"")||params.get("k")||"";
-var BUILD="727f9c65";
+var BUILD="e7e06677";
 var key=null,urls={},photos=[];
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function dec(name){
