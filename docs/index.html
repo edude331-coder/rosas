@@ -196,6 +196,10 @@ html.og .eyebrow{font-size:15px}
 .dgrid b{display:block;font-size:36px;line-height:1.1;font-weight:400}
 .dsub{margin:22px auto 0;max-width:300px}
 .dgrid span{display:block;margin-top:6px;font-family:var(--hand);font-size:15px;color:#7a2944;line-height:1.25}
+.us{margin-top:64px;text-align:center}
+.uscard{display:inline-block;background:#fff;border-radius:24px;padding:26px 42px 18px;transform:rotate(-1.5deg);box-shadow:0 14px 30px -16px rgba(91,26,51,.45)}
+.uscard b{display:block;font-size:70px;line-height:1.1;font-weight:400;letter-spacing:4px}
+.uscard h3{font-size:50px;margin-top:6px}
 .egg{cursor:pointer}
 #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:28;background:rgba(255,255,255,.94);color:var(--deep);
   font-family:var(--hand);font-size:18px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(91,26,51,.5);opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap}
@@ -405,7 +409,7 @@ tick();setInterval(tick,1000);
 
 /* ---------- decrypt ---------- */
 var keyStr=(location.hash||"").replace(/^#/,"")||params.get("k")||"";
-var BUILD="0365426f";
+var BUILD="a4de936d";
 var key=null,urls={},photos=[];
 function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function dec(name){
@@ -458,6 +462,7 @@ function render(c){
   }
   if(c.likes){host.appendChild(el("section","likes reveal",'<div class="sticky"><h3 class="script">'+esc(c.likes.title)+'</h3><p class="sub">'+esc(c.likes.sub)+"</p><ul>"+c.likes.items.map(function(t,i){return '<li style="--i:'+i+'">'+esc(t)+"</li>"}).join("")+"</ul></div>"))}
   if(c.dict){host.appendChild(el("section","dict reveal",'<h3 class="script">'+esc(c.dict.title)+'</h3><div class="dgrid">'+c.dict.items.map(function(d,i){return '<div style="--r:'+[-2,1.6,1.2,-1.8][i%4]+'deg"><b>'+esc(d[0])+"</b><span>"+esc(d[1])+"</span></div>"}).join("")+"</div>"+(c.dict.sub?'<p class="sub dsub">'+esc(c.dict.sub)+"</p>":"")))}
+  if(c.us){host.appendChild(el("section","us reveal",'<div class="uscard"><b>'+esc(c.us.emoji)+'</b><h3 class="script">'+esc(c.us.word)+"</h3></div>"))}
   if(c.eggs){var bqs=$("#bouquet");[[150,212,32,"🐊"],[-212,-150,24,"👽"]].forEach(function(g){
     var t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",g[0]);t.setAttribute("y",g[1]);t.setAttribute("font-size",g[2]);t.setAttribute("text-anchor","middle");t.setAttribute("class","egg");t.textContent=g[3];
     t.addEventListener("click",function(ev){var r=t.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,24,esprites.length?esprites:null);toast(c.eggs[g[3]]||g[3])});bqs.appendChild(t)})}
